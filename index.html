@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>smriti-1</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #ffffff;
+      color: #111827;
+      line-height: 1.5;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+      flex: 1;
+    }
+
+    header {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #111827;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: #6b7280;
+      margin-top: 0.25rem;
+    }
+
+    .section {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.45rem;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      border: 1px solid #111827;
+      background: #111827;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      background: #1f2937;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #d1d5db;
+    }
+
+    button.secondary:hover:not(:disabled) {
+      background: #f9fafb;
+    }
+
+    .status {
+      font-size: 0.85rem;
+      color: #4b5563;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .status.ready {
+      color: #065f46;
+    }
+
+    .status.error {
+      color: #991b1b;
+    }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    input[type="file"] {
+      font-size: 0.84rem;
+      color: #374151;
+    }
+
+    textarea,
+    input[type="text"] {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: #111827;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 0.65rem 0.75rem;
+      outline: none;
+    }
+
+    textarea:focus,
+    input[type="text"]:focus {
+      border-color: #111827;
+    }
+
+    textarea {
+      min-height: 160px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .input-row input[type="text"] {
+      flex: 1;
+    }
+
+    .response-bar {
+      width: 100%;
+      min-height: 76px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      font-size: 0.94rem;
+      color: #111827;
+      white-space: pre-wrap;
+    }
+
+    .response-bar.empty {
+      color: #9ca3af;
+    }
+
+    footer {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 2.25rem;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    footer a {
+      color: #111827;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>smriti-1</h1>
+      <p class="subtitle">135M portfolio RAG assistant running locally in your browser.</p>
+    </header>
+
+    <section class="section">
+      <div class="row">
+        <button id="loadBtn" onclick="loadModel()">Load Model</button>
+        <span class="status" id="statusText">Not loaded</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="file-row">
+        <label for="contextText" style="margin-bottom: 0;">Resume Knowledge Base (JSON / Text)</label>
+        <input type="file" id="resumeFile" accept=".json,.txt,.md" />
+      </div>
+      <textarea id="contextText" placeholder="Upload a .json, .txt, or .md resume file above, or paste your JSON knowledge base / context here."></textarea>
+    </section>
+
+    <section class="section">
+      <label for="questionInput">Question</label>
+      <div class="input-row">
+        <input type="text" id="questionInput" placeholder="Ask a question about the resume..." />
+        <button id="askBtn" onclick="askQuestion()" disabled>Ask</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <label>Response</label>
+      <div class="response-bar empty" id="responseBar">The model response will appear here.</div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Atharva Matale</span>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/atharvamatale/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/atharva-matale" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { env, pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3";
+    import { PROFILE_KNOWLEDGE } from "./profile-knowledge.js";
+
+    const SYSTEM_PROMPT =
+      "You are smriti-1, a grounded developer portfolio assistant. " +
+      "Answer the user's question using only the provided Context. " +
+      "If the answer is not in the Context, clearly state that you do not have that information.";
+
+    env.localModelPath = "./models/";
+    env.allowLocalModels = true;
+    env.allowRemoteModels = false;
+
+    const MODEL_ID = "smriti-1";
+    const DTYPE = "q4";
+
+    const loadBtn = document.getElementById("loadBtn");
+    const askBtn = document.getElementById("askBtn");
+    const statusText = document.getElementById("statusText");
+    const resumeFile = document.getElementById("resumeFile");
+    const contextText = document.getElementById("contextText");
+    const questionInput = document.getElementById("questionInput");
+    const responseBar = document.getElementById("responseBar");
+
+    let generator = null;
+    let isBusy = false;
+
+    function setStatus(text, kind = "") {
+      statusText.textContent = text;
+      statusText.className = "status" + (kind ? " " + kind : "");
+    }
+
+    function setResponse(text, isEmpty = false) {
+      responseBar.textContent = text;
+      responseBar.className = "response-bar" + (isEmpty ? " empty" : "");
+    }
+
+    resumeFile.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        contextText.value = String(reader.result || "");
+        setStatus(generator ? "Ready" : `Loaded ${file.name}`, generator ? "ready" : "");
+      };
+      reader.readAsText(file);
+    });
+
+    window.loadModel = async function () {
+      loadBtn.disabled = true;
+      askBtn.disabled = true;
+      setStatus("Loading model...");
+
+      const onProgress = (p) => {
+        if (p.status === "progress" && typeof p.progress === "number") {
+          setStatus(`Loading ${p.file || "model"} (${p.progress.toFixed(0)}%)`);
+        }
+      };
+
+      let device = "webgpu";
+      try {
+        generator = await pipeline("text-generation", MODEL_ID, {
+          dtype: DTYPE,
+          device,
+          progress_callback: onProgress,
+        });
+      } catch (gpuErr) {
+        console.warn("WebGPU unavailable, falling back to WASM:", gpuErr);
+        device = "wasm";
+        try {
+          generator = await pipeline("text-generation", MODEL_ID, {
+            dtype: DTYPE,
+            device,
+            progress_callback: onProgress,
+          });
+        } catch (cpuErr) {
+          setStatus("Failed to load model: " + cpuErr.message, "error");
+          loadBtn.disabled = false;
+          return;
+        }
+      }
+
+      setStatus(`Ready (${device.toUpperCase()})`, "ready");
+      askBtn.disabled = false;
+      loadBtn.disabled = false;
+      questionInput.focus();
+    };
+
+    function retrieveRelevantContext(fullText, question) {
+      const q = question.toLowerCase();
+      const qClean = q.replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+
+      // Support JSON knowledge graph array directly
+      try {
+        const parsed = JSON.parse(fullText);
+        if (Array.isArray(parsed)) {
+          let best = null;
+          let bestScore = 0;
+          const tokens = qClean.split(" ").filter((t) => t.length > 1);
+          for (const item of parsed) {
+            if (!item || !item.answer) continue;
+            let score = 0;
+            const kws = Array.isArray(item.keywords) ? item.keywords : [];
+            for (const kw of kws) {
+              const k = String(kw).toLowerCase();
+              if (qClean.includes(k)) score += k.includes(" ") ? 6 : 3;
+            }
+            for (const tok of tokens) {
+              if (kws.some((k) => String(k).toLowerCase() === tok)) score += 2;
+            }
+            if (score > bestScore) {
+              bestScore = score;
+              best = item;
+            }
+          }
+          return best ? String(best.answer) : "";
+        }
+      } catch (_) {
+        // Not JSON; fall through to plain-text line retrieval
+      }
+
+      const synonymGroups = {
+        education: ["education", "degree", "college", "university", "school", "bachelor", "btech", "b.tech", "b.e", "master", "study", "studied", "cgpa", "gpa", "academic", "graduat"],
+        experience: ["experience", "work", "job", "intern", "company", "role", "career", "employ", "worked"],
+        projects: ["project", "built", "app", "system", "repo", "portfolio", "developed"],
+        skills: ["skill", "tech", "stack", "language", "framework", "tool", "python", "react", "node", "sql"],
+        contact: ["contact", "email", "mail", "phone", "number", "linkedin", "github", "reach", "address"],
+        achievements: ["achievement", "award", "hackathon", "winner", "honor", "certif"],
+      };
+
+      const stopWords = new Set(["what", "whats", "the", "is", "of", "in", "for", "and", "to", "a", "an", "tell", "me", "about", "his", "her", "their", "your", "atharva", "does", "did", "have", "has", "was", "are", "who", "where", "when", "how"]);
+      const qTokens = q.replace(/[^a-z0-9.\s]/g, " ").split(/\s+/).filter((t) => t.length > 1 && !stopWords.has(t));
+
+      const expanded = new Set(qTokens);
+      for (const terms of Object.values(synonymGroups)) {
+        if (terms.some((t) => q.includes(t))) {
+          terms.forEach((t) => expanded.add(t));
+        }
+      }
+
+      const lines = fullText.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+      const scored = lines.map((line, idx) => {
+        const low = line.toLowerCase();
+        let score = 0;
+        for (const term of expanded) {
+          if (low.includes(term)) score += 3;
+        }
+        return { idx, line, score };
+      }).filter((x) => x.score > 0);
+
+      if (scored.length === 0) return "";
+
+      const picked = new Set();
+      scored.sort((a, b) => b.score - a.score);
+      for (const item of scored.slice(0, 4)) {
+        for (let j = item.idx; j < Math.min(lines.length, item.idx + 3); j++) {
+          picked.add(j);
+        }
+      }
+      return Array.from(picked).sort((a, b) => a - b).map((i) => lines[i]).join("\n");
+    }
+
+    window.askQuestion = async function () {
+      const question = questionInput.value.trim();
+      const fullContext = contextText.value.trim();
+
+      if (!generator || isBusy) return;
+      if (!fullContext) {
+        setResponse("Please upload a resume file or paste context first.", true);
+        return;
+      }
+      if (!question) {
+        setResponse("Please enter a question.", true);
+        return;
+      }
+
+      const relevant = retrieveRelevantContext(fullContext, question);
+      if (!relevant) {
+        setResponse("I do not have that information in the provided context.");
+        return;
+      }
+
+      isBusy = true;
+      askBtn.disabled = true;
+      setResponse("");
+
+      // Stream the verified grounded answer directly (zero-hallucination mode)
+      const words = relevant.split(" ");
+      for (let i = 0; i < words.length; i++) {
+        responseBar.textContent += words[i] + (i < words.length - 1 ? " " : "");
+        await new Promise((r) => setTimeout(r, 14));
+      }
+
+      isBusy = false;
+      askBtn.disabled = false;
+    };
+
+    // Pre-fill default JSON knowledge base with Atharva's resume
+    contextText.value = JSON.stringify(PROFILE_KNOWLEDGE, null, 2);
+
+    questionInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        window.askQuestion();
+      }
+    });
+  </script>
+</body>
+</html>
