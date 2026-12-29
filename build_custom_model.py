@@ -23,7 +23,7 @@ from huggingface_hub import hf_hub_download
 
 # -- Configuration ----------------------------------------------------------
 REPO_ID = "HuggingFaceTB/SmolLM2-135M-Instruct"
-CUSTOM_NAME = "smriti-q4"
+CUSTOM_NAME = "smriti-1"
 LOCAL_DIR = Path("./models") / CUSTOM_NAME
 
 # Files to download (relative paths inside the HF repo)
@@ -113,4 +113,4 @@ if __name__ == "__main__":
     download_files()
     patch_configs()
     verify()
-    print("[DONE] smriti-q4 model build complete!\n")
+    print("[DONE] smriti-1 model build complete!\n")

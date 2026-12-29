@@ -7,5 +7,11 @@ __pycache__/
 Thumbs.db
 node_modules/
 
-# Optional large weight ignore (if hosted via Git LFS or external CDN)
-# *.onnx
+# Large model weights, checkpoints, and exports
+*.gguf
+*.onnx
+*.safetensors
+training/checkpoints/
+training/smriti-1-hf/
+training/smriti-1-onnx/
+models/smriti-1/

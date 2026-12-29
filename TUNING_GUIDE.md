@@ -1,6 +1,6 @@
-# Complete Tuning & Guardrail Customization Guide for smriti-q4
+# Complete Tuning & Guardrail Customization Guide for smriti-1
 
-This guide teaches you how to tune **smriti-q4** to represent your own portfolio with the **highest standard of factual accuracy and zero hallucination**.
+This guide teaches you how to tune **smriti-1** to represent your own portfolio with the **highest standard of factual accuracy and zero hallucination**.
 
 ---
 
@@ -16,7 +16,7 @@ Small Language Models (under 1B parameters, such as 135M) are ideal for client-s
 2. **Hallucination / Gibberish**: When visitors ask off-topic or ambiguous questions (e.g. *"what are your hobbies?"* or *"tell me about yourself"* with typos), small models generate repetitive loops or random fabricated names.
 
 ### The Solution: Grounded 2-Tier Architecture
-`smriti-q4` implements a **Retrieval-First Zero-Hallucination Pipeline**:
+`smriti-1` implements a **Retrieval-First Zero-Hallucination Pipeline**:
 1. **Tier 1 (Fuzzy Semantic Matcher)**: Parses the user query, cleans up common typos and slang (e.g. `experoience`, `urself`, `abt`), and scores against your structured knowledge base.
 2. **Tier 2 (Strict Guardrail Fallback)**: If a query asks for information not explicitly on your resume, it triggers a clean, professional guardrail fallback:
    > *"That information is not specified on the resume. You can connect directly via email or LinkedIn to learn more."*

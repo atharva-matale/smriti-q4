@@ -1,7 +1,7 @@
 /**
  * ai-worker.js
  * ─────────────
- * Web Worker for Portfolio Assistant (`smriti-q4`).
+ * Web Worker for Portfolio Assistant (`smriti-1`).
  *
  * Implements a strict Zero-Hallucination Retrieval-First Architecture:
  * - When user asks questions about background, experience, projects, or skills:
@@ -24,7 +24,7 @@ env.localModelPath = "/models/";
 env.allowLocalModels = true;
 env.allowRemoteModels = false;
 
-const MODEL_ID = "smriti-q4";
+const MODEL_ID = "smriti-1"; // For production, set allowRemoteModels = true and use "atharva-matale/smriti-1"
 const DTYPE = "q4";
 
 // ── State ───────────────────────────────────────────────────────────────────────
