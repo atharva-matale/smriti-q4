@@ -220,6 +220,9 @@
         <button id="loadBtn" onclick="loadModel()">Load Model</button>
         <span class="status" id="statusText">Not loaded</span>
       </div>
+      <div style="margin-top: 0.6rem; font-size: 0.82rem; color: #6b7280; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">
+        Ollama: <code>ollama run atharva-matale/smriti-1</code>
+      </div>
     </section>
 
     <section class="section">
@@ -305,36 +308,61 @@
       askBtn.disabled = true;
       setStatus("Loading model...");
 
+      // 1. Check if local Ollama is running with atharva-matale/smriti-1
+      try {
+        const res = await fetch("http://localhost:11434/api/tags");
+        if (res.ok) {
+          const data = await res.json();
+          const hasModel = (data.models || []).some((m) =>
+            String(m.name || "").startsWith("atharva-matale/smriti-1")
+          );
+          if (hasModel) {
+            generator = { mode: "ollama" };
+            setStatus("Ready (Local Ollama)", "ready");
+            askBtn.disabled = false;
+            loadBtn.disabled = false;
+            questionInput.focus();
+            return;
+          }
+        }
+      } catch (_) {
+        // Local Ollama not running or blocked by browser CORS; continue to ONNX/RAG mode.
+      }
+
+      // 2. Try loading local 4-bit ONNX weights (available on localhost dev server)
       const onProgress = (p) => {
         if (p.status === "progress" && typeof p.progress === "number") {
           setStatus(`Loading ${p.file || "model"} (${p.progress.toFixed(0)}%)`);
         }
       };
 
-      let device = "webgpu";
       try {
-        generator = await pipeline("text-generation", MODEL_ID, {
-          dtype: DTYPE,
-          device,
-          progress_callback: onProgress,
-        });
-      } catch (gpuErr) {
-        console.warn("WebGPU unavailable, falling back to WASM:", gpuErr);
-        device = "wasm";
+        const headCheck = await fetch(`./models/${MODEL_ID}/tokenizer_config.json`, { method: "HEAD" });
+        if (!headCheck.ok) {
+          throw new Error("Local ONNX weights not hosted on this origin");
+        }
         try {
           generator = await pipeline("text-generation", MODEL_ID, {
             dtype: DTYPE,
-            device,
+            device: "webgpu",
             progress_callback: onProgress,
           });
-        } catch (cpuErr) {
-          setStatus("Failed to load model: " + cpuErr.message, "error");
-          loadBtn.disabled = false;
-          return;
+          setStatus("Ready (WebGPU)", "ready");
+        } catch (gpuErr) {
+          console.warn("WebGPU unavailable, falling back to WASM:", gpuErr);
+          generator = await pipeline("text-generation", MODEL_ID, {
+            dtype: DTYPE,
+            device: "wasm",
+            progress_callback: onProgress,
+          });
+          setStatus("Ready (WASM)", "ready");
         }
+      } catch (_) {
+        // 3. GitHub Pages fallback: grounded knowledge-base mode (no 404 errors)
+        generator = { mode: "rag-only" };
+        setStatus("Ready (Grounded RAG mode - run Ollama locally for LLM)", "ready");
       }
 
-      setStatus(`Ready (${device.toUpperCase()})`, "ready");
       askBtn.disabled = false;
       loadBtn.disabled = false;
       questionInput.focus();
