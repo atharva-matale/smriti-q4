@@ -131,3 +131,11 @@ Large weights and checkpoints (`*.gguf`, `*.onnx`, `*.safetensors`, `training/ch
 ## License
 
 MIT License. Fine-tuned from `HuggingFaceTB/SmolLM2-135M-Instruct`.
+
+## Credits
+
+Built and maintained by **Atharva Matale**.
+
+- **Ollama**: https://ollama.com/atharva-matale/smriti-1
+- **GitHub**: https://github.com/atharva-matale
+- **LinkedIn**: https://www.linkedin.com/in/atharvamatale/

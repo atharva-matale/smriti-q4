@@ -1,5 +1,6 @@
 """Export training/smriti-1-hf/ to 4-bit ONNX for Transformers.js / WebGPU."""
 
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -26,7 +27,11 @@ def main() -> None:
     ]
     print("Running:", " ".join(cmd))
     subprocess.run(cmd, check=True)
-    print(f"Exported ONNX model to {ONNX_DIR}")
+    for fname in ("tokenizer.json", "tokenizer_config.json", "chat_template.jinja"):
+        src_file = HF_DIR / fname
+        if src_file.exists():
+            shutil.copy2(src_file, ONNX_DIR / fname)
+    print(f"Exported ONNX model and tokenizer files to {ONNX_DIR}")
 
 
 if __name__ == "__main__":
